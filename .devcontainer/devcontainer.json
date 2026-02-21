@@ -1,0 +1,18 @@
+{
+  "name": "OpenClaw AI Lab",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-vscode.live-server"]
+    }
+  },
+  "forwardPorts": [18789],
+  "portsAttributes": {
+    "18789": {
+      "label": "OpenClaw Control UI",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "curl -fsSL https://openclaw.ai/install.sh | bash && pip install -r requirements.txt",
+  "postStartCommand": "bash .github/start.sh"
+}
